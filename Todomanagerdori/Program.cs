@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,33 +10,26 @@ namespace Todomanagerdori
     
         internal class Program
         {
-        static TodoService service = new TodoService();
+        //static TodoService service = new TodoService();
         
 
             static void Main(string[] args)
             {
+            TodoStorage storage = new TodoStorage();
+            TodoService service = new TodoService(storage);
                 while (true)
                 {
-                    Console.Clear();
-                    Console.WriteLine();
-                    Console.WriteLine("======= TODO MANAGER ========");
-                    Console.WriteLine("1. Добави задача");
-                    Console.WriteLine("2. Покажи задачи");
-                    Console.WriteLine("3. Маркирай задача като изпълнена");
-                    Console.WriteLine("4. Изтрий задача");
-                    Console.WriteLine("x. Изход");
+                Menu();
 
-                    Console.WriteLine();
-                    Console.Write("Избор: ");
                     string choice = Console.ReadLine();
                     try
                     {
                         switch (choice)
                         {
-                            case "1": { AddTodo(); break; }
-                            case "2": { ListAllTodos(); break; }
-                            case "3": { CompleteTodo(); break; }
-                            case "4": { DeleteTodo(); break; }
+                            case "1": { AddTodo(service); break; }
+                            case "2": { ListAllTodos(service); break; }
+                            case "3": { CompleteTodo(service); break; }
+                            case "4": { DeleteTodo(service); break; }
                             case "x": { Console.WriteLine("Край на програмата"); Console.ReadLine(); return; }
                             default: { Console.WriteLine("Невалиден избор."); break; }
                         }
@@ -56,14 +50,28 @@ namespace Todomanagerdori
                     Console.ReadLine();
                 }
             }
+        static void Menu()
+        {
 
-            private static void DeleteTodo()
+            Console.Clear();
+            Console.WriteLine();
+            Console.WriteLine("======= TODO MANAGER ========");
+            Console.WriteLine("1. Добави задача");
+            Console.WriteLine("2. Покажи задачи");
+            Console.WriteLine("3. Маркирай задача като изпълнена");
+            Console.WriteLine("4. Изтрий задача");
+            Console.WriteLine("x. Изход");
+
+            Console.WriteLine();
+            Console.Write("Избор: ");
+        }
+            private static void DeleteTodo(TodoService service)
             {
                 Console.Clear();
                 Console.WriteLine();
                 Console.WriteLine("=====  Изтрий задача =======\n");
-                ListAllTodos();
-
+                ListAllTodos(service);
+            
                 Console.Write("Избери Id: ");
                 int id;
                 while (!int.TryParse(Console.ReadLine(), out id))
@@ -77,12 +85,12 @@ namespace Todomanagerdori
 
             }
 
-            private static void CompleteTodo()
+            private static void CompleteTodo(TodoService service)
             {
                 Console.Clear();
                 Console.WriteLine();
                 Console.WriteLine("=====  Маркирай задача като завършена =======\n");
-                ListAllTodos();
+                ListAllTodos(service);
 
                 Console.Write("Избери Id: ");
                 int id;
@@ -98,7 +106,7 @@ namespace Todomanagerdori
 
             }
 
-            private static void ListAllTodos()
+            private static void ListAllTodos(TodoService service)
             {
                 Console.Clear();
                 Console.WriteLine();
@@ -118,7 +126,7 @@ namespace Todomanagerdori
             }
 
       
-            private static void AddTodo()
+            private static void AddTodo(TodoService service)
             {
                 Console.Clear();
                 Console.WriteLine();
