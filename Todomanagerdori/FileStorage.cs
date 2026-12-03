@@ -28,7 +28,7 @@ namespace Todomanagerdori
         public void Save(TodoStorage todoStorage)
         {
             string json = JsonSerializer.Serialize(todoStorage);
-            File.WriteAllText(path, json);
+            File.WriteAllText(path, json); 
         }
     }
 }

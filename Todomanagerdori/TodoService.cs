@@ -8,10 +8,14 @@ namespace Todomanagerdori
 {
     internal class TodoService
     {
+
         private readonly TodoStorage storage;
-        public TodoService(TodoStorage storage)
+        private readonly FileStorage fileStorage;
+        
+        public TodoService(FileStorage file)
         {
-            this.storage = storage;
+            fileStorage = file;
+            this.storage = fileStorage.Load();
         }
 
         public IReadOnlyList<TodoItem>GetAll()
@@ -38,6 +42,8 @@ namespace Todomanagerdori
             TodoItem todoItem = new TodoItem(storage.NextId, title, description, dueDate);
             storage.Todos.Add(todoItem);
             storage.NextId++;
+
+            fileStorage.Save(storage);
         }
         public void Complete(int id)
         {
@@ -47,6 +53,7 @@ namespace Todomanagerdori
             if (completedTask == null)
                 throw new ArgumentException("Няма задача с такова ID");
             completedTask.Completed();
+            fileStorage.Save(storage);
         }
         public void Delete(int id)
         {
@@ -54,6 +61,7 @@ namespace Todomanagerdori
             if (deleteTask == null)
                 throw new ArgumentException("Няма задача с такова ID");
             storage.Todos.Remove(deleteTask);
+            fileStorage.Save(storage);
         }
     }
 }

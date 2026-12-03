@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace Todomanagerdori
 {
@@ -11,7 +12,7 @@ namespace Todomanagerdori
         private string title;
         private DateTime dueDate;
         private bool isCompleted;
-
+        [JsonInclude]
         public int Id { get; private set; }
         public string Title
         {
@@ -42,6 +43,7 @@ namespace Todomanagerdori
                 dueDate = value;
             }
         }
+        [JsonInclude]
         public bool IsCompleted
         {
             get
@@ -53,7 +55,7 @@ namespace Todomanagerdori
                 isCompleted = value;
             }
         }
-
+        public TodoItem() { }
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)

@@ -15,10 +15,10 @@ namespace Todomanagerdori
 
             static void Main(string[] args)
             {
-            TodoStorage storage = new TodoStorage();
-            TodoService service = new TodoService(storage);
+            FileStorage fileStorage = new FileStorage("todos.json");
+            TodoService service = new TodoService(fileStorage);
                 while (true)
-                {
+                {   
                 Menu();
 
                     string choice = Console.ReadLine();
@@ -74,7 +74,7 @@ namespace Todomanagerdori
             
                 Console.Write("Избери Id: ");
                 int id;
-                while (!int.TryParse(Console.ReadLine(), out id))
+                while (!int.TryParse(Console.ReadLine(), out   id))
                 {
                     Console.WriteLine("Невалидно id.");
                     Console.Write("Избери Id: ");
@@ -150,7 +150,9 @@ namespace Todomanagerdori
                 Console.WriteLine("Задачата е добавена.");
 
             }
+
         }
+
     }
 
 
