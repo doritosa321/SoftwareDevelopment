@@ -1,6 +1,6 @@
 ﻿namespace TodoManager_ThreeLayer_Final
 {
-    internal class TodoService
+    public class TodoService
     {  
         private readonly TodoStorage storage;
         private readonly FileStorage fileStorage;

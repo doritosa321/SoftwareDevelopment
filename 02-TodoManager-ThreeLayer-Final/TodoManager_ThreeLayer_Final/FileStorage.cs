@@ -3,7 +3,7 @@ using System.IO;
 
 namespace TodoManager_ThreeLayer_Final
 {
-    internal class FileStorage
+    public class FileStorage
     {
         private readonly string path;
 
